@@ -14,3 +14,65 @@ dialog{background:var(--sand);color:var(--ink);color-scheme:light;border:0;paddi
 @media(max-width:800px) and (max-height:640px){.poster-copy{padding-bottom:36px}.poster h1,.poster h2{font-size:64px}.poster-copy>p{font-size:14px;margin:11px 0}.poster-art,.finale .poster-art{height:76%}.poster-caption{bottom:10px}.stay-art{flex-basis:145px}}
 @media(max-height:480px) and (orientation:landscape){body{grid-template-rows:40px minmax(0,1fr) 42px}.poster{display:block;overflow:auto}.poster-copy,.finale .poster-copy{padding:14px 6vw 20px;max-width:65%;margin:0}.poster h1,.poster h2{font-size:44px}.poster-copy>p{font-size:14px;margin:8px 0}.poster-caption{display:none}.poster-art,.finale .poster-art{width:72%;height:100%}.poster-shade,.finale .poster-shade{background:linear-gradient(90deg,#112923 20%,rgba(17,41,35,.85) 42%,transparent 75%)}.finale .place-time{margin:0 0 8px}.primary{padding:9px 14px}.stay-copy{align-self:start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Adventure chapters keep the day's outing and the night's accommodation together. */
+.cover .poster-art{width:100%;object-position:68% 52%}
+.cover .poster-shade{background:linear-gradient(90deg,rgba(7,23,19,.97) 0%,rgba(8,28,23,.82) 24%,rgba(8,28,23,.18) 54%,transparent 76%),linear-gradient(0deg,rgba(5,20,15,.52),transparent 22%)}
+.cover .poster-copy{max-width:45%;margin-top:0}
+.cover h1 em{color:#ffbb62}
+.cover-actions{display:flex;align-items:center;gap:21px;flex-wrap:wrap}
+.cover-actions .primary{gap:11px}
+.primary small{font-weight:400;border-left:1px solid #796a40;padding-left:10px;font-variant-numeric:tabular-nums}
+.tour-link,.sea .detail{color:#fff2ce;font-size:15px;text-underline-offset:5px}
+.sound-control svg{width:18px;height:18px}
+.heard-icon,.sound-control[aria-pressed=true] .silent-icon{display:none}
+.sound-control[aria-pressed=true] .heard-icon{display:block}
+.sound-control[aria-pressed=true]{color:var(--gold)}
+.scene-switch{width:max-content;display:flex;gap:4px;padding:3px;border:1px solid #999a80;border-radius:4px;margin:16px 0}
+.scene-switch button{font-size:13px;padding:7px 11px;font-weight:600;border-radius:2px}
+.scene-switch button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.mountain .scene-switch button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.expedition .stay-copy{padding-top:20px;padding-bottom:20px}
+.expedition h2{margin:14px 0 18px;font-size:clamp(50px,min(5.8vw,10.4vh),100px)}
+.expedition .chapter-out p,.expedition .chapter-in p{font-size:clamp(16px,1.18vw,21px);line-height:1.52;max-width:46ch;text-wrap:pretty}
+.expedition .stay-art{position:relative}
+.expedition .field-photo,.expedition .hotel-art{position:absolute;inset:0}
+.expedition .field-photo{object-position:61% 50%}
+#chiang-mai .field-photo{object-position:63% 49%}
+#krabi .field-photo{object-position:73% 53%}
+.sea .poster-art{width:100%;object-position:65% center}
+.sea .poster-shade{background:linear-gradient(90deg,rgba(6,35,35,.97) 0%,rgba(6,35,35,.78) 28%,transparent 65%)}
+.sea .place-time{margin-bottom:20px}
+.sea h2{font-size:clamp(76px,min(8vw,14vh),148px);line-height:.93}
+#film{padding:0;max-width:min(1000px,94vw);width:1000px;color:var(--cream);background:#102922;overflow:auto}
+.film-head,.film-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
+.film-head h2{font:28px Instrument,Georgia,serif;margin:0}
+#close-film{border:1px solid #8b9e8c;padding:7px 12px;border-radius:3px;font-size:14px}
+#film-player{display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;background:#071912;object-fit:contain}
+.film-foot{font-size:13px;line-height:1.45;color:#d2ddca}.film-foot a{color:var(--gold);text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .expedition.arrive .field-photo:not([hidden]),.expedition.arrive .hotel-art:not([hidden]){animation:camera-push 4.6s cubic-bezier(.1,.57,.33,1) both}
+ .cover.arrive .poster-art,.sea.arrive .poster-art{animation:camera-push 4.8s ease-out both}
+ .chapter-in:not([hidden]),.chapter-out:not([hidden]){animation:chapter-enter .36s ease-out}
+ @keyframes camera-push{from{transform:scale(1.065)}to{transform:scale(1)}}
+ @keyframes chapter-enter{from{opacity:.35;transform:translateX(8px)}to{opacity:1;transform:none}}
+}
+@media(max-width:800px){
+ .toolbar{gap:11px}.sound-control{gap:5px}.sound-control span{font-size:13px}.toolbar .square{padding-left:9px;width:28px}
+ .cover .poster-art,.sea .poster-art{height:70%;object-position:69% 40%}
+ .cover .poster-shade,.sea .poster-shade{background:linear-gradient(0deg,#102922 0%,#102922 23%,rgba(16,41,34,.94) 37%,rgba(16,41,34,.34) 56%,transparent 78%)}
+ .cover .poster-copy,.sea .poster-copy{max-width:100%}
+ .cover .poster-copy>p{max-width:40ch}.cover-actions{gap:16px}.tour-link{font-size:14px}
+ .expedition .stay-art{flex:1 0 clamp(178px,33vh,350px)}
+ .expedition .stay-copy{padding:19px 7vw 24px}
+ .scene-switch{margin:12px 0}.scene-switch button{padding:6px 10px}
+ .expedition h2{font-size:clamp(43px,9.5vw,68px);margin:10px 0 12px}
+ .expedition .chapter-out p,.expedition .chapter-in p{font-size:16px;line-height:1.43}
+ .sea .poster-copy{padding-bottom:24px}.sea h2{font-size:clamp(59px,12vw,88px)}
+ .sea .place-time{margin-bottom:12px}
+ .film-foot{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(max-width:420px){.mast{padding:0 12px}.brand{gap:7px;font-size:23px}.toolbar{gap:10px}.text-button{gap:5px}.text-button svg{width:16px}.sound-control span{font-size:12px}.cover .poster-copy{padding-bottom:43px}}
+@media(max-height:480px) and (orientation:landscape){.cover .poster-art,.sea .poster-art{height:100%}.cover .poster-copy,.sea .poster-copy{max-width:67%;padding:12px 5vw}.cover .poster-shade,.sea .poster-shade{background:linear-gradient(90deg,#102922,rgba(16,41,34,.83) 36%,transparent 75%)}.cover h1,.sea h2{font-size:44px}.sea .place-time{margin-bottom:6px}.film-head,.film-foot{padding:5px 14px}.film-head h2{font-size:21px}.film-foot{display:none}}
+
+.map>svg{width:100%;height:100%;min-height:0}.map-pin{cursor:pointer}.map-pin:hover text,.map-pin:focus text{fill:#ffcc7f}.map-pin:focus{outline:none}.map-pin:focus circle:first-child{stroke-width:4}.route-trace{stroke-dasharray:1;stroke-dashoffset:0}.track-base{opacity:.8}@media(prefers-reduced-motion:no-preference){.arrive .route-trace{animation:trace-route 2.35s ease-in-out both}@keyframes trace-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}@media(max-width:800px){.map>svg{max-height:400px}}

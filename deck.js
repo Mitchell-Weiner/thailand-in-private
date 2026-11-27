@@ -9,7 +9,7 @@ const full = document.querySelector('#full');
 const votes = [];
 let active = 0;
 let trigger = null;
-const storageKey = 'family-atlas-thailand-votes-v1';
+const storageKey = 'family-atlas-thailand-adventure-votes-v2';
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
   if (Array.isArray(saved)) votes.push(...saved.slice(-1000).filter(n => Number.isInteger(n) && n >= 0 && n < 3));
@@ -33,12 +33,15 @@ function updateSlide(focus = true) {
   });
   const slide = slides[active];
   slide.scrollTop = 0;
-  if (focus) slide.querySelector('h1,h2').focus({preventScroll:true});
+  if (focus) {
+    document.getElementById(slide.getAttribute('aria-labelledby'))?.focus({preventScroll:true});
+    playLocationSound(slide);
+  }
   document.querySelector('#page-now').textContent = String(active + 1).padStart(2, '0');
   document.querySelector('#chapter-name').textContent = slide.dataset.name;
   previous.disabled = active === 0;
   next.disabled = active === slides.length - 1;
-  document.title = slide.dataset.name + ' · Thailand in Private';
+  document.title = slide.dataset.name + ' · Thailand in Motion';
 }
 function moveTo(i) { if (i >= 0 && i < slides.length) location.hash = slides[i].id; }
 function showDialog(content, button) {
@@ -62,7 +65,7 @@ function openChapters() {
     number.textContent = String(i + 1).padStart(2,'0');
     a.append(number);
     if(i === active) a.setAttribute('aria-current','step');
-    a.addEventListener('click',() => {trigger = null; dialog.close(); if(active === i) slide.querySelector('h1,h2').focus();});
+    a.addEventListener('click',() => {trigger = null; dialog.close(); if(active === i) document.getElementById(slide.getAttribute('aria-labelledby'))?.focus();});
     list.append(a);
   });
   box.append(title,list);
@@ -80,7 +83,7 @@ function paintVotes() {
   let status = 'No votes yet';
   if(votes.length) {
     const leaders = counts.map((count,i) => count === max ? i : -1).filter(i => i >= 0);
-    const names = ['River boat','Villa chef','Beach dinner'];
+    const names = ['Canal longtail','Valley bike ride','Canyon paddle'];
     status = votes.length + (votes.length === 1 ? ' vote' : ' votes') + ' · ' + (leaders.length > 1 ? 'Tied for first' : names[leaders[0]] + ' leads');
   }
   document.querySelector('#vote-status').textContent = status;
@@ -101,7 +104,7 @@ full.addEventListener('click', async () => {try {if(document.fullscreenElement) 
 document.addEventListener('fullscreenchange',() => {full.title = document.fullscreenElement ? 'Exit full screen' : 'Enter full screen';full.setAttribute('aria-label',full.title);});
 window.addEventListener('hashchange',() => updateSlide());
 document.addEventListener('keydown',event => {
-  if(dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if(dialog.open || film.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const command = {ArrowRight:active+1, PageDown:active+1, ArrowLeft:active-1, PageUp:active-1, Home:0, End:slides.length-1};
   if(event.key in command) {event.preventDefault();moveTo(command[event.key]);}
   else if(event.key === ' ' && !event.target.closest('a,button,input,textarea,select')) {event.preventDefault();moveTo(active+1);}
@@ -116,5 +119,71 @@ stage.addEventListener('touchend',e => {
   if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.7) moveTo(active+(dx<0?1:-1));
   touch=null;
 },{passive:true});
+const soundButton = document.querySelector('#sound');
+const film = document.querySelector('#film');
+const filmPlayer = document.querySelector('#film-player');
+const music = new Audio('./assets/score.mp3');
+music.preload = 'none';
+music.loop = true;
+music.volume = .34;
+const effect = new Audio();
+effect.preload = 'none';
+effect.volume = .65;
+let soundOn = false;
+
+function playLocationSound(slide) {
+  effect.pause();
+  const cue = slide.dataset.sound;
+  if (!cue || !soundOn || film.open || document.hidden || slide.classList.contains('view-stay')) return;
+  effect.src = './assets/' + cue + '.mp3';
+  effect.play().catch(() => {});
+}
+function syncSound() {
+  soundButton.setAttribute('aria-pressed', String(soundOn));
+  soundButton.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off';
+  soundButton.title = soundOn ? 'Mute music and location sounds' : 'Turn on music and location sounds';
+  if (soundOn && !film.open && !document.hidden) {
+    music.play().catch(() => {});
+  } else {
+    music.pause();
+    effect.pause();
+  }
+}
+soundButton.addEventListener('click', () => {
+  soundOn = !soundOn;
+  syncSound();
+  playLocationSound(slides[active]);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && film.open) filmPlayer.pause();
+  syncSound();
+});
+document.querySelectorAll('.scene-switch button').forEach(button => button.addEventListener('click', () => {
+  const slide = button.closest('.expedition');
+  const stay = button.dataset.view === 'in';
+  if (slide.classList.contains('view-stay') === stay) return;
+  slide.classList.toggle('view-stay', stay);
+  slide.querySelector('.chapter-out').hidden = stay;
+  slide.querySelector('.chapter-in').hidden = !stay;
+  slide.querySelector('.field-photo').hidden = stay;
+  slide.querySelector('.hotel-art').hidden = !stay;
+  slide.setAttribute('aria-labelledby', slide.id + (stay ? '-stay' : '-title'));
+  slide.querySelectorAll('[data-view]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+  playLocationSound(slide);
+}));
+const trailerButton = document.querySelector('#play-film');
+trailerButton.addEventListener('click', () => {
+  film.showModal();
+  syncSound();
+  filmPlayer.currentTime = 0;
+  filmPlayer.volume = .75;
+  filmPlayer.play().catch(() => {});
+});
+document.querySelector('#close-film').addEventListener('click', () => film.close());
+document.querySelector('#film-route').addEventListener('click', () => film.close());
+film.addEventListener('close', () => {
+  filmPlayer.pause();
+  syncSound();
+});
 paintVotes();
 updateSlide(false);
