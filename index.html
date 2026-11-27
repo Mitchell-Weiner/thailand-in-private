@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112c26">
+<meta name="description" content="An illustrated ten-day family escape through Thailand, with a rooftop river suite, a northern pool residence and a private boat on the Andaman Sea.">
+<meta property="og:title" content="Thailand in Private · A Luxury Family Vacation">
+<meta property="og:description" content="Ten days, three exceptional stays and a table on the sand. An illustrated family travel presentation.">
+<meta property="og:type" content="website">
+<title>Thailand in Private · A Luxury Family Vacation</title>
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/andaman.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+<script src="./deck.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="#cover" aria-label="Family Atlas, return to cover"><img src="./assets/mark.svg" alt="" width="34" height="34"><span>Family Atlas</span></a>
+  <div class="toolbar">
+    <button class="text-button" id="chapters-button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg> Chapters</button>
+    <button class="square" id="full" aria-label="Enter full screen" title="Enter full screen"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8V3h5m6 0h5v5m0 6v5h-5m-6 0H3v-5"/></svg></button>
+  </div>
+</header>
+<main id="stage" aria-label="Thailand vacation presentation">
+  <section class="slide poster cover" id="cover" data-name="The invitation" aria-labelledby="cover-title">
+    <img class="poster-art" src="./assets/andaman.webp" alt="Travel illustration of a family looking out from a teak longtail boat toward Krabi’s sunlit limestone cliffs." fetchpriority="high">
+    <div class="poster-shade"></div>
+    <div class="poster-copy">
+      <h1 id="cover-title" tabindex="-1">Thailand<br><em>in private</em></h1>
+      <p>Ten days with the family, a key to a riverfront suite, and a boat waiting in Krabi.</p>
+      <a class="primary" href="#route">Begin the journey <span class="play" aria-hidden="true"></span></a>
+    </div>
+    <div class="poster-caption">Bangkok <i></i> Chiang Mai <i></i> Krabi</div>
+  </section>
+  <section class="slide route light" id="route" data-name="The ten-day route" aria-labelledby="route-title" hidden>
+    <div class="route-copy">
+      <h2 id="route-title" tabindex="-1">Ten days <em>in Thailand</em></h2>
+      <p class="intro">Two nights on the river, three in the northern hills, then four by the sea.</p>
+      <nav class="route-list" aria-label="Jump to a destination">
+        <a href="#bangkok"><span>Days 1–2</span><strong>Bangkok</strong><small>River suite</small></a>
+        <a href="#chiang-mai"><span>Days 3–5</span><strong>Chiang Mai</strong><small>Private residence</small></a>
+        <a href="#krabi"><span>Days 6–9</span><strong>Krabi</strong><small>Pool villa</small></a>
+      </nav>
+      <p class="route-note">Day 10 is for the journey home. Allow a travel day between each stay.</p>
+    </div>
+    <figure class="map"><img src="./assets/route.svg" alt="Map showing Bangkok in central Thailand, Chiang Mai to the north, and Krabi on the southwestern coast."></figure>
+  </section>
+  <section class="slide stay light" id="bangkok" data-name="Bangkok" aria-labelledby="bangkok-title" hidden>
+    <figure class="stay-art"><img src="./assets/bangkok.webp" alt="Illustrated evening view of Wat Arun and gold-lit boats on Bangkok’s Chao Phraya River."></figure>
+    <div class="stay-copy"><div class="place-time">Bangkok <span>Days 1–2</span></div>
+      <h2 id="bangkok-title" tabindex="-1">A terrace above <em>the river</em></h2>
+      <p>Breakfast takes as long as we like on our own rooftop terrace. Eight floors below, the Chao Phraya carries Bangkok past our table.</p>
+      <p>On day two, a private longtail boat takes us through Thonburi’s canals to Wat Arun. The afternoon is ours to spend by the pool.</p>
+      <div class="property"><strong>Four Seasons Hotel Bangkok</strong><span>Chao Phraya Terrace Two-Bedroom Suite</span></div>
+      <button class="detail" data-detail="bangkok-detail">Suite &amp; boat details</button>
+    </div>
+  </section>
+  <section class="slide stay mountain" id="chiang-mai" data-name="Chiang Mai" aria-labelledby="chiang-mai-title" hidden>
+    <figure class="stay-art"><img src="./assets/chiangmai.webp" alt="Illustrated northern Thai pavilion, plunge pool and rice terraces in the green hills of Mae Rim."></figure>
+    <div class="stay-copy"><div class="place-time">Chiang Mai <span>Days 3–5</span></div>
+      <h2 id="chiang-mai-title" tabindex="-1">A chef in <em>our kitchen</em></h2>
+      <p>In Mae Rim, our two-bedroom residence has a shaded veranda, a plunge pool and a residential assistant. We can unpack for three nights.</p>
+      <p>One day, we learn northern Thai cooking with a chef. Another evening, the chef takes over for a barbecue on our deck.</p>
+      <div class="property"><strong>Four Seasons Resort Chiang Mai</strong><span>Two-Bedroom Residence with Plunge Pool</span></div>
+      <button class="detail" data-detail="chiang-detail">Residence &amp; dining details</button>
+    </div>
+  </section>
+  <section class="slide stay light" id="krabi" data-name="Krabi" aria-labelledby="krabi-title" hidden>
+    <figure class="stay-art"><img src="./assets/krabi.webp" alt="Illustrated sea-view pool terrace and palm-shaded daybed above Krabi’s coast."></figure>
+    <div class="stay-copy"><div class="place-time">Krabi <span>Days 6–9</span></div>
+      <h2 id="krabi-title" tabindex="-1">Our boat to <em>Hong Island</em></h2>
+      <p>At Phulay Bay, a sea-view villa opens onto a private pool. Our butler can help pick the morning for a boat trip among the limestone cliffs.</p>
+      <p>We’ll ask for a picnic to take ashore on Hong Island, then come back for an afternoon on the sun deck. There’s another full day to do as little as we please.</p>
+      <div class="property"><strong>Phulay Bay, a Ritz-Carlton Reserve</strong><span>Reserve Pool Villa Sea View</span></div>
+      <button class="detail" data-detail="krabi-detail">Villa &amp; island details</button>
+    </div>
+  </section>
+  <section class="slide poster finale" id="dinner" data-name="The last dinner" aria-labelledby="dinner-title" hidden>
+    <img class="poster-art" src="./assets/dinner.webp" alt="Illustrated family table on a Krabi beach, lit by woven lanterns at sunset.">
+    <div class="poster-shade"></div><div class="poster-copy">
+      <div class="place-time">Jampoon Beach <span>Night 9</span></div>
+      <h2 id="dinner-title" tabindex="-1">One table<br><em>on the sand</em></h2>
+      <p>For the last night, let’s ask Phulay Bay’s chef to grill our family’s favorites on the beach. The best seat is the one where we can all see the sun go down.</p>
+      <button class="detail" data-detail="dinner-detail">The private beach barbecue</button>
+    </div>
+  </section>
+  <section class="slide ballot light" id="vote" data-name="The family vote" aria-labelledby="vote-title" hidden>
+    <div class="ballot-intro"><h2 id="vote-title" tabindex="-1">Which splurge<br><em>gets your vote?</em></h2>
+      <p>Pass the screen around. Each person gets one pick for the experience we’d book first.</p>
+      <button class="detail" data-detail="booking-detail">What to price first</button>
+    </div>
+    <div class="ballot-box" aria-label="Family vote">
+      <button class="choice" data-vote="0"><img src="./assets/bangkok.webp" alt=""><span><small>Bangkok</small><strong>The private river boat</strong></span><b class="count">0</b></button>
+      <button class="choice" data-vote="1"><img src="./assets/chiangmai.webp" alt=""><span><small>Chiang Mai</small><strong>The chef at our villa</strong></span><b class="count">0</b></button>
+      <button class="choice" data-vote="2"><img src="./assets/dinner.webp" alt=""><span><small>Krabi</small><strong>Dinner on the beach</strong></span><b class="count">0</b></button>
+      <div class="ballot-status"><span id="vote-status" role="status">No votes yet</span><button class="detail" id="undo" disabled>Undo last vote</button></div>
+    </div>
+  </section>
+</main>
+<footer class="controls">
+  <div class="slide-position"><span id="page-now">01</span><span class="slash">/</span>07 <span id="chapter-name">The invitation</span></div>
+  <nav class="progress" aria-label="Presentation slides"></nav>
+  <div class="step-controls"><button id="previous" aria-label="Previous slide" title="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next slide" title="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</footer>
+<dialog id="reader" aria-labelledby="dialog-title">
+  <div class="dialog-top"><span>Family Atlas</span><button id="dismiss" aria-label="Close dialog"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg></button></div>
+  <div id="dialog-content"></div>
+</dialog>
+<template id="bangkok-detail"><h2>Bangkok by river</h2><p>The 355 m² suite has two king bedrooms and two full bathrooms. Four Seasons lists round-trip airport transfers for a stay of two nights or longer.</p><p>The guided longtail tour calls at Wat Arun. The hotel lists a minimum age of two, asks for four days’ notice, and flags boarding and stamina considerations for guests with reduced mobility.</p><div class="source-links"><a href="https://www.fourseasons.com/bangkok/accommodations/specialty-suites/chao-phraya-terrace-two-bedroom-suite/">Explore the suite at Four Seasons</a><a href="https://www.fourseasons.com/bangkok/experiences/aquatic-escapades/venice-of-the-east-by-local-longtail-boat/">Read the boat tour details</a></div></template>
+<template id="chiang-detail"><h2>The Mae Rim residence</h2><p>The 390 m² residence has a king bedroom, a twin bedroom and a 3 × 4 metre plunge pool. Garden and mountain views make the veranda a good spot for breakfast.</p><p>Request a private cooking class for the family and a separate chef-prepared barbecue on the deck. Share ages, favorite dishes and allergies when asking for a menu and a quote.</p><div class="source-links"><a href="https://www.fourseasons.com/chiangmai/accommodations/private_residences/two-bedroom-residence-with-plunge-pool/">See the residence and private chef options</a></div></template>
+<template id="krabi-detail"><h2>Phulay Bay by sea</h2><p>The Reserve Pool Villa Sea View has its own garden, pool and sea-facing sun deck. The resort offers 24-hour butler service. Ask the resort to match the villa count and sleeping arrangement to the family.</p><p>Request a private Hong Island boat and a picnic. Keep days seven and eight interchangeable so the resort can advise on sea conditions.</p><div class="source-links"><a href="https://www.ritzcarlton.com/en/hotels/kbvrz-phulay-bay-a-ritz-carlton-reserve/rooms/">View the pool villas at Phulay Bay</a><a href="https://www.ritzcarlton.com/en/hotels/kbvrz-phulay-bay-a-ritz-carlton-reserve/experiences/">Explore the Hong Island excursion</a></div></template>
+<template id="dinner-detail"><h2>The last night at Phulay Bay</h2><p>The resort offers a family barbecue on Jampoon Beach with a personal chef and a custom menu. Ask for a sunset table, the children’s favorites, and a covered alternative if the weather turns.</p><div class="source-links"><a href="https://www.ritzcarlton.com/en/hotels/kbvrz-phulay-bay-a-ritz-carlton-reserve/dining/">See Dining Beyond at Phulay Bay</a></div></template>
+<template id="booking-detail"><h2>What to price first</h2><ol class="booking-list"><li><strong>The nine nights.</strong> Send the same dates, headcount and children’s ages to all three hotels. Ask for the exact bedding and the total with taxes and service charges.</li><li><strong>The travel days.</strong> Price Bangkok to Chiang Mai on day three and Chiang Mai to Krabi on day six. Check the day-ten connection home before confirming the villas.</li><li><strong>The private experiences.</strong> Request separate prices for the boats, chef, beach dinner and any transfers outside the room rate. Ask about weather and cancellation terms.</li></ol><p class="fine">This is a proposed itinerary. The original illustrations imagine each setting. The hotel links show the actual rooms and experiences.</p></template>
+</body></html>
